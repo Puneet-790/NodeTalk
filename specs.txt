@@ -1,0 +1,507 @@
+# NodeTalk — Complete Product Specification
+
+## Project Overview
+
+Full-featured real-time messaging web application (WhatsApp + Telegram inspired) with user authentication, friend management, private messaging, group chats, media sharing, and modern communication features.
+
+---
+
+## 1. Architecture
+
+### 1.1 Monorepo
+Single repository with npm workspaces — `packages/client` (Next.js) and `packages/server` (Express). Shared TypeScript types for Socket.IO event payloads and database shapes.
+
+### 1.2 Hybrid Frontend + Backend
+- **Next.js (App Router)** — frontend UI, auth pages, settings, admin panel, SSR views, API routes for REST-ish operations (profile updates, search).
+- **Express + Socket.IO (separate server)** — real-time messaging, typing indicators, online presence, file uploads.
+
+### 1.3 Deployment
+- **Next.js** → **Vercel**
+- **Express/Socket.IO** → **Railway**
+
+---
+
+## 2. Tech Stack
+
+| Layer | Technology |
+|---|---|
+| Frontend Framework | Next.js (App Router) |
+| Language | TypeScript |
+| CSS | Tailwind CSS + ShadCN UI |
+| State / Data Fetching | Redux Toolkit + React Query |
+| Database | PostgreSQL (Supabase) |
+| Auth | Supabase Auth (Email OTP, Google OAuth) |
+| Real-Time | Socket.IO (on Express server) |
+| File Storage | Supabase Storage |
+| Deployment (FE) | Vercel |
+| Deployment (BE) | Railway |
+
+---
+
+## 3. User Authentication & Registration
+
+### 3.1 Methods (v1)
+- **Email + Password** — register with full name, email, password, optional profile picture. Email verification via OTP sent by Supabase Auth. Account created after OTP verified.
+- **Google OAuth** — sign in via Google, auto-fetch name, email, profile picture. First login creates account.
+
+### 3.2 Excluded (future)
+- Phone Number + SMS OTP (future enhancement — Twilio costs + complexity deferred)
+
+### 3.3 Login
+- Email + Password
+- Google Login
+- Remember Me
+- Forgot Password / Reset Password (via Supabase Auth)
+- Logout
+
+### 3.4 Email Verification
+Required on signup — user cannot access the app until email is verified.
+
+---
+
+## 4. User Profile
+
+Fields:
+- Unique User ID (UUID)
+- Name
+- Username (unique)
+- Email
+- Phone (optional, added later)
+- Profile Picture (URL + thumbnail URL)
+- Bio / About
+- Last Seen
+- Online Status
+- Account Creation Date
+
+Controls:
+- Edit Profile
+- Change Password (Supabase managed)
+- Change Profile Picture (upload → Supabase Storage → thumbnail via Sharp)
+- Update Bio
+- Privacy Settings
+
+---
+
+## 5. Homepage / Dashboard
+
+### Left Sidebar
+- Search Users
+- Friends List
+- Recent Chats
+- Groups
+- Friend Requests
+- Blocked Users
+- Settings
+
+### Main Area
+- Chat Window
+- Message History
+- Active Chat
+
+### Right Sidebar
+- User Info
+- Shared Media
+- Group Information
+
+---
+
+## 6. Friend Management
+
+### Search Users
+- By username, email, or phone
+- Works regardless of privacy settings
+- Friend requests can be sent/received regardless of privacy defaults
+
+### Add Friend
+- Send Friend Request
+- Cancel Friend Request
+
+### Friend Requests
+- Accept
+- Reject
+
+### Friend List
+- Profile Picture, Name, Online Status
+
+### Unfriend
+- Remove friend connection
+
+### Block / Unblock
+- Blocked user cannot send messages, send friend requests, or view online status
+- Unblock restores communication
+
+---
+
+## 7. One-to-One Chat
+
+### Real-Time Messaging (Socket.IO)
+Supported message types:
+- Text
+- Emoji
+- Images
+- Videos
+- Documents
+- Audio Files
+- GIFs
+- Stickers (built-in packs only — no custom uploads)
+
+### Message Features
+- Send
+- Edit (stores previous version in `message_edits` table; shows "(edited)" in UI; admin can view history)
+- Delete for Me
+- Delete for Everyone
+- Forward
+- Reply
+- Copy
+- Pin Message
+- React with Emoji
+
+### Message Status
+Tracked via separate `message_receipts` table:
+- Single Tick → Sent
+- Double Tick → Delivered
+- Blue Tick → Read
+
+### Other
+- Typing Indicator ("User is typing...")
+- Online / Offline / Last Seen presence
+- Read Receipts (delivered time, read time)
+
+---
+
+## 8. Group Chats
+
+### Create Group
+- Group Name, Group Photo, Description
+
+### Roles & Permissions
+
+| Role | Permissions |
+|---|---|
+| Owner | Full permissions — promote/demote admins, delete group |
+| Admin | Add/remove members, edit group name/photo/description |
+| Member | Send messages, leave group |
+
+### Features
+- Add Members (up to **250** soft cap)
+- Remove Members
+- Promote Admin
+- Demote Admin
+- Leave Group
+- Delete Group (Owner only)
+
+### Group Messaging
+- Text, media, files, replies, reactions, mentions (@username)
+- Delivery/read receipts per member via `message_receipts`
+
+---
+
+## 9. Media & File Sharing
+
+### Supported Formats
+- **Images**: JPG, PNG, WEBP
+- **Videos**: MP4, MOV
+- **Documents**: PDF, DOCX, XLSX, PPTX
+- **Audio**: MP3, WAV
+
+### Features
+- Upload Progress
+- Preview
+- Download
+- Media Gallery (per chat, shown in right sidebar)
+- Maximum file size: configurable (default 50 MB)
+
+### Storage
+All files → **Supabase Storage**. Upload generates a thumbnail variant for images.
+
+---
+
+## 10. Notifications
+
+### In-App Only (v1)
+- New Message
+- Friend Request
+- Friend Request Accepted
+- Group Invite
+- Mention Notification
+- Sound Alerts
+- Unread Badge Counters
+
+### Excluded (future)
+- Browser Push Notifications (Service Workers + Web Push API deferred)
+
+---
+
+## 11. Search
+
+### Global Search (across all chats)
+- Users, Messages, Groups, Media
+
+### Per-Chat Search
+- Within active chat
+- Date filters
+
+### Implementation
+Postgres full-text search (`tsvector` / `tsquery`) with future migration path to MeiliSearch or Elasticsearch.
+
+---
+
+## 12. Privacy Settings
+
+### Options per setting
+`Everyone` | `My Friends` | `Nobody`
+
+### Defaults
+
+| Setting | Default |
+|---|---|
+| Who can message me | Everyone |
+| Who can see profile picture | Everyone |
+| Who can see last seen | My Friends |
+| Who can see online status | Everyone |
+| Who can add me to groups | My Friends |
+
+### Note
+Friend search and friend request sending/receiving are **unaffected** by privacy settings.
+
+---
+
+## 13. Security
+
+### Authentication
+- Supabase Auth (managed JWT + refresh tokens)
+- Email verification enforced
+- Google OAuth
+
+### OTP Security
+- Managed by Supabase (OTP expiry, resend limits, brute force protection)
+
+### File Upload Security
+- File type validation (MIME type)
+- File size limits
+- Virus scan (future)
+
+### General
+- CSRF / XSS protection (Next.js + standard middleware)
+- Rate limiting on Express APIs
+
+---
+
+## 14. Real-Time Features (Socket.IO)
+
+### User Events
+- User Online
+- User Offline
+
+### Chat Events
+- Message Sent
+- Message Delivered
+- Message Read
+- Typing Start / Stop
+
+### Group Events
+- User Joined
+- User Left
+
+---
+
+## 15. Settings Module
+
+- Theme: **Dark / Light toggle** (Tailwind CSS `dark:` variant)
+- Notification Preferences
+- Privacy Controls
+- Language Preferences (future)
+
+---
+
+## 16. Admin Panel
+
+### Location
+Next.js protected route at `/admin` — middleware checks `is_admin` flag on Supabase profile.
+
+### Dashboard Statistics
+- Total Users
+- Active Users
+- Messages Sent
+- Groups Created
+
+### User Management
+- View Users
+- Ban Users
+- Suspend Users
+
+### Reports
+- Abuse Reports
+- Spam Reports
+
+### System Monitoring
+- Server Health
+- Storage Usage
+
+### Message Edit History
+Admin can view `message_edits` table to see previous versions of edited messages.
+
+---
+
+## 17. Database Design
+
+### users
+| Column | Type | Notes |
+|---|---|---|
+| id | UUID PK | Supabase Auth user ID |
+| name | TEXT | |
+| username | TEXT UNIQUE | |
+| email | TEXT UNIQUE | |
+| phone | TEXT nullable | future |
+| profile_picture | TEXT | Supabase Storage URL |
+| profile_picture_thumbnail | TEXT | 200x200 thumbnail URL |
+| bio | TEXT | |
+| is_admin | BOOLEAN default false | |
+| default_privacy_* | TEXT | one row per privacy setting |
+| created_at | TIMESTAMPTZ | |
+| last_seen | TIMESTAMPTZ | |
+
+### friend_requests
+| Column | Type | Notes |
+|---|---|---|
+| id | UUID PK | |
+| sender_id | UUID FK → users.id | |
+| receiver_id | UUID FK → users.id | |
+| status | TEXT | pending / accepted / rejected |
+| created_at | TIMESTAMPTZ | |
+
+### friends
+| Column | Type | Notes |
+|---|---|---|
+| id | UUID PK | |
+| user_id | UUID FK → users.id | |
+| friend_id | UUID FK → users.id | |
+| created_at | TIMESTAMPTZ | |
+
+### chats
+| Column | Type | Notes |
+|---|---|---|
+| id | UUID PK | |
+| chat_type | TEXT | direct / group |
+| created_at | TIMESTAMPTZ | |
+
+### chat_participants
+| Column | Type | Notes |
+|---|---|---|
+| id | UUID PK | |
+| chat_id | UUID FK → chats.id | |
+| user_id | UUID FK → users.id | |
+| joined_at | TIMESTAMPTZ | |
+
+### messages
+| Column | Type | Notes |
+|---|---|---|
+| id | UUID PK | |
+| chat_id | UUID FK → chats.id | |
+| sender_id | UUID FK → users.id | |
+| message_type | TEXT | text / image / video / document / audio / gif / sticker |
+| content | TEXT | null for media-only messages |
+| media_url | TEXT nullable | Supabase Storage URL |
+| media_thumbnail_url | TEXT nullable | |
+| reply_to_id | UUID FK → messages.id nullable | |
+| mentions | UUID[] | array of user IDs |
+| reactions | JSONB | e.g. {"👍": ["user1", "user2"]} |
+| edited_at | TIMESTAMPTZ nullable | null = never edited |
+| is_deleted | BOOLEAN default false | for "Delete for Everyone" |
+| pinned | BOOLEAN default false | |
+| created_at | TIMESTAMPTZ | |
+
+### message_receipts
+| Column | Type | Notes |
+|---|---|---|
+| id | UUID PK | |
+| message_id | UUID FK → messages.id | |
+| user_id | UUID FK → users.id | recipient |
+| delivered_at | TIMESTAMPTZ nullable | |
+| read_at | TIMESTAMPTZ nullable | |
+
+### message_edits
+| Column | Type | Notes |
+|---|---|---|
+| id | UUID PK | |
+| message_id | UUID FK → messages.id | |
+| old_content | TEXT | previous version |
+| edited_at | TIMESTAMPTZ | |
+
+### groups
+| Column | Type | Notes |
+|---|---|---|
+| id | UUID PK | |
+| name | TEXT | |
+| photo | TEXT nullable | Supabase Storage URL |
+| description | TEXT | |
+| owner_id | UUID FK → users.id | |
+| created_at | TIMESTAMPTZ | |
+
+### group_members
+| Column | Type | Notes |
+|---|---|---|
+| id | UUID PK | |
+| group_id | UUID FK → groups.id | |
+| user_id | UUID FK → users.id | |
+| role | TEXT | owner / admin / member |
+| joined_at | TIMESTAMPTZ | |
+
+### blocked_users
+| Column | Type | Notes |
+|---|---|---|
+| id | UUID PK | |
+| blocker_id | UUID FK → users.id | |
+| blocked_id | UUID FK → users.id | |
+| created_at | TIMESTAMPTZ | |
+
+### notifications
+| Column | Type | Notes |
+|---|---|---|
+| id | UUID PK | |
+| user_id | UUID FK → users.id | |
+| type | TEXT | friend_request / group_invite / mention / etc. |
+| message | TEXT | |
+| is_read | BOOLEAN default false | |
+| created_at | TIMESTAMPTZ | |
+
+### user_privacy
+| Column | Type | Notes |
+|---|---|---|
+| id | UUID PK | |
+| user_id | UUID FK → users.id | |
+| setting_key | TEXT | e.g. who_can_message, who_see_profile_picture |
+| setting_value | TEXT | everyone / friends / nobody |
+| updated_at | TIMESTAMPTZ | |
+
+---
+
+## 18. Future Enhancements
+
+- Phone + SMS OTP signup
+- Voice Messages
+- Voice / Video Calls
+- Screen Sharing
+- End-to-End Encryption
+- Message Scheduling
+- Stories / Status
+- AI Chat Assistant
+- Multi-Device Sync
+- Message Translation
+- Channel / Broadcast Feature
+- Telegram-Style Bots
+- Browser Push Notifications
+- Custom Sticker Upload
+- Custom Accent Colors / Themes
+
+---
+
+## Success Criteria
+
+- Secure authentication with email verification
+- Real-time communication via Socket.IO
+- WhatsApp-like messaging experience
+- Telegram-like flexibility
+- Responsive, mobile-friendly design
+- Scalable architecture
+- Production-ready deployment

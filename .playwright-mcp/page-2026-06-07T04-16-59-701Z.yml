@@ -1,0 +1,57 @@
+- generic [active] [ref=e1]:
+  - generic [ref=e2]:
+    - banner [ref=e3]:
+      - generic [ref=e5]:
+        - img [ref=e6]
+        - generic [ref=e8]: NodeTalk
+      - generic [ref=e9]:
+        - button [ref=e10]:
+          - img
+        - button [ref=e12]:
+          - img
+        - button "G" [ref=e13]:
+          - generic [ref=e15]: G
+    - generic [ref=e16]:
+      - complementary [ref=e17]:
+        - generic [ref=e18]:
+          - generic [ref=e21]:
+            - img [ref=e22]
+            - textbox "Search chats, messages, users..." [ref=e25]
+          - generic [ref=e26]:
+            - generic [ref=e27]:
+              - generic [ref=e28]:
+                - paragraph [ref=e29]: Chats
+                - button "New Group" [ref=e30]:
+                  - img
+              - img [ref=e32]
+            - generic [ref=e34]:
+              - paragraph [ref=e36]: Friends
+              - generic [ref=e37]:
+                - button "Friends" [ref=e38]:
+                  - img [ref=e39]
+                  - img [ref=e41]
+                  - generic [ref=e46]: Friends
+                - img [ref=e49]
+            - generic [ref=e52]:
+              - button "Friend Requests" [ref=e53]:
+                - img [ref=e54]
+                - img [ref=e56]
+                - generic [ref=e59]: Friend Requests
+              - img [ref=e62]
+            - button "Blocked Users" [ref=e66]:
+              - img [ref=e67]
+              - img [ref=e69]
+              - generic [ref=e71]: Blocked Users
+          - link "Settings" [ref=e73] [cursor=pointer]:
+            - /url: /settings
+            - button "Settings" [ref=e74]:
+              - img
+              - text: Settings
+      - generic [ref=e76]:
+        - img [ref=e78]
+        - generic [ref=e80]:
+          - heading "Select a chat" [level=2] [ref=e81]
+          - paragraph [ref=e82]: Choose a conversation from the sidebar to start messaging
+  - button "Open Next.js Dev Tools" [ref=e88] [cursor=pointer]:
+    - img [ref=e89]
+  - alert [ref=e92]

@@ -1,0 +1,57 @@
+- generic [active] [ref=e1]:
+  - generic [ref=e142]:
+    - banner [ref=e143]:
+      - generic [ref=e145]:
+        - img [ref=e146]
+        - generic [ref=e148]: NodeTalk
+      - generic [ref=e149]:
+        - button [ref=e150]:
+          - img
+        - button [ref=e152]:
+          - img
+        - button "G" [ref=e153]:
+          - generic [ref=e155]: G
+    - generic [ref=e156]:
+      - complementary [ref=e157]:
+        - generic [ref=e158]:
+          - generic [ref=e161]:
+            - img [ref=e162]
+            - textbox "Search chats, messages, users..." [ref=e165]
+          - generic [ref=e166]:
+            - generic [ref=e167]:
+              - generic [ref=e168]:
+                - paragraph [ref=e169]: Chats
+                - button "New Group" [ref=e170]:
+                  - img
+              - paragraph [ref=e171]: No conversations yet
+            - generic [ref=e172]:
+              - paragraph [ref=e174]: Friends
+              - generic [ref=e175]:
+                - button "Friends" [ref=e176]:
+                  - img [ref=e177]
+                  - img [ref=e179]
+                  - generic [ref=e184]: Friends
+                - paragraph [ref=e186]: No friends yet
+            - generic [ref=e188]:
+              - button "Friend Requests" [ref=e189]:
+                - img [ref=e190]
+                - img [ref=e192]
+                - generic [ref=e195]: Friend Requests
+              - paragraph [ref=e197]: No pending requests
+            - button "Blocked Users" [ref=e200]:
+              - img [ref=e201]
+              - img [ref=e203]
+              - generic [ref=e205]: Blocked Users
+          - link "Settings" [ref=e207] [cursor=pointer]:
+            - /url: /settings
+            - button "Settings" [ref=e208]:
+              - img
+              - text: Settings
+      - generic [ref=e210]:
+        - img [ref=e212]
+        - generic [ref=e214]:
+          - heading "Select a chat" [level=2] [ref=e215]
+          - paragraph [ref=e216]: Choose a conversation from the sidebar to start messaging
+  - button "Open Next.js Dev Tools" [ref=e88] [cursor=pointer]:
+    - img [ref=e89]
+  - alert [ref=e92]

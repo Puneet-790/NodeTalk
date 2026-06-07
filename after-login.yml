@@ -1,0 +1,195 @@
+- generic [ref=e1]:
+  - generic [active]:
+    - generic [ref=e41]:
+      - generic [ref=e42]:
+        - generic [ref=e43]:
+          - navigation [ref=e44]:
+            - button "previous" [disabled] [ref=e45]:
+              - img "previous" [ref=e46]
+            - generic [ref=e48]:
+              - generic [ref=e49]: 1/
+              - text: "3"
+            - button "next" [ref=e50] [cursor=pointer]:
+              - img "next" [ref=e51]
+          - img
+        - generic [ref=e53]:
+          - generic [ref=e54]:
+            - img [ref=e55]
+            - generic "Latest available version is detected (16.2.7)." [ref=e57]: Next.js 16.2.7
+            - generic [ref=e58]: Turbopack
+          - img
+      - generic [ref=e59]:
+        - dialog "Console Error" [ref=e60]:
+          - generic [ref=e63]:
+            - generic [ref=e64]:
+              - generic [ref=e65]:
+                - generic [ref=e67]: Console Error
+                - generic [ref=e68]:
+                  - button "Copy Error Info" [ref=e69] [cursor=pointer]:
+                    - img [ref=e70]
+                  - button "No related documentation found" [disabled] [ref=e72]:
+                    - img [ref=e73]
+                  - button "Attach Node.js inspector" [ref=e75] [cursor=pointer]:
+                    - img [ref=e76]
+              - generic [ref=e85]: The result of getSnapshot should be cached to avoid an infinite loop
+            - generic [ref=e87]:
+              - paragraph [ref=e89]:
+                - text: Call Stack
+                - generic [ref=e90]: "21"
+              - generic [ref=e91]:
+                - generic [ref=e92]:
+                  - text: createConsoleError
+                  - button "Sourcemapping failed. Click to log cause of error." [ref=e93] [cursor=pointer]:
+                    - img [ref=e94]
+                - text: file:///D:/Web%20Projects/NodeTalk/packages/client/.next/dev/static/chunks/node_modules_next_dist_1ybzpk2._.js (2379:71)
+              - generic [ref=e96]:
+                - generic [ref=e97]:
+                  - text: handleConsoleError
+                  - button "Sourcemapping failed. Click to log cause of error." [ref=e98] [cursor=pointer]:
+                    - img [ref=e99]
+                - text: file:///D:/Web%20Projects/NodeTalk/packages/client/.next/dev/static/chunks/node_modules_next_dist_1ybzpk2._.js (3165:54)
+              - generic [ref=e101]:
+                - generic [ref=e102]:
+                  - text: console.error
+                  - button "Sourcemapping failed. Click to log cause of error." [ref=e103] [cursor=pointer]:
+                    - img [ref=e104]
+                - text: file:///D:/Web%20Projects/NodeTalk/packages/client/.next/dev/static/chunks/node_modules_next_dist_1ybzpk2._.js (3312:57)
+              - generic [ref=e106]:
+                - generic [ref=e107]:
+                  - text: mountSyncExternalStore
+                  - button "Sourcemapping failed. Click to log cause of error." [ref=e108] [cursor=pointer]:
+                    - img [ref=e109]
+                - text: file:///D:/Web%20Projects/NodeTalk/packages/client/.next/dev/static/chunks/node_modules_next_dist_compiled_react-dom_096_9a-._.js (4932:133)
+              - generic [ref=e111]:
+                - generic [ref=e112]:
+                  - text: Object.useSyncExternalStore
+                  - button "Sourcemapping failed. Click to log cause of error." [ref=e113] [cursor=pointer]:
+                    - img [ref=e114]
+                - text: file:///D:/Web%20Projects/NodeTalk/packages/client/.next/dev/static/chunks/node_modules_next_dist_compiled_react-dom_096_9a-._.js (15262:20)
+              - generic [ref=e116]:
+                - generic [ref=e117]:
+                  - text: exports.useSyncExternalStore
+                  - button "Sourcemapping failed. Click to log cause of error." [ref=e118] [cursor=pointer]:
+                    - img [ref=e119]
+                - text: file:///D:/Web%20Projects/NodeTalk/packages/client/.next/dev/static/chunks/node_modules_next_dist_compiled_1amofcm._.js (1757:36)
+              - generic [ref=e121]:
+                - generic [ref=e122]:
+                  - text: usePresence
+                  - button "Sourcemapping failed. Click to log cause of error." [ref=e123] [cursor=pointer]:
+                    - img [ref=e124]
+                - text: file:///D:/Web%20Projects/NodeTalk/packages/client/.next/dev/static/chunks/packages_client_src_1m_i9ew._.js (1241:208)
+              - generic [ref=e126]:
+                - generic [ref=e127]:
+                  - text: ChatWindow
+                  - button "Sourcemapping failed. Click to log cause of error." [ref=e128] [cursor=pointer]:
+                    - img [ref=e129]
+                - text: file:///D:/Web%20Projects/NodeTalk/packages/client/.next/dev/static/chunks/packages_client_src_1m_i9ew._.js (9087:196)
+              - generic [ref=e131]:
+                - generic [ref=e132]:
+                  - text: Object.react_stack_bottom_frame
+                  - button "Sourcemapping failed. Click to log cause of error." [ref=e133] [cursor=pointer]:
+                    - img [ref=e134]
+                - text: file:///D:/Web%20Projects/NodeTalk/packages/client/.next/dev/static/chunks/node_modules_next_dist_compiled_react-dom_096_9a-._.js (15037:24)
+              - generic [ref=e136]:
+                - generic [ref=e137]:
+                  - text: renderWithHooks
+                  - button "Sourcemapping failed. Click to log cause of error." [ref=e138] [cursor=pointer]:
+                    - img [ref=e139]
+                - text: file:///D:/Web%20Projects/NodeTalk/packages/client/.next/dev/static/chunks/node_modules_next_dist_compiled_react-dom_096_9a-._.js (4620:24)
+              - generic [ref=e141]:
+                - generic [ref=e142]:
+                  - text: updateFunctionComponent
+                  - button "Sourcemapping failed. Click to log cause of error." [ref=e143] [cursor=pointer]:
+                    - img [ref=e144]
+                - text: file:///D:/Web%20Projects/NodeTalk/packages/client/.next/dev/static/chunks/node_modules_next_dist_compiled_react-dom_096_9a-._.js (6081:21)
+              - generic [ref=e146]:
+                - generic [ref=e147]:
+                  - text: beginWork
+                  - button "Sourcemapping failed. Click to log cause of error." [ref=e148] [cursor=pointer]:
+                    - img [ref=e149]
+                - text: file:///D:/Web%20Projects/NodeTalk/packages/client/.next/dev/static/chunks/node_modules_next_dist_compiled_react-dom_096_9a-._.js (6691:24)
+              - generic [ref=e151]:
+                - generic [ref=e152]:
+                  - text: runWithFiberInDEV
+                  - button "Sourcemapping failed. Click to log cause of error." [ref=e153] [cursor=pointer]:
+                    - img [ref=e154]
+                - text: file:///D:/Web%20Projects/NodeTalk/packages/client/.next/dev/static/chunks/node_modules_next_dist_compiled_react-dom_096_9a-._.js (965:74)
+              - generic [ref=e156]:
+                - generic [ref=e157]:
+                  - text: performUnitOfWork
+                  - button "Sourcemapping failed. Click to log cause of error." [ref=e158] [cursor=pointer]:
+                    - img [ref=e159]
+                - text: file:///D:/Web%20Projects/NodeTalk/packages/client/.next/dev/static/chunks/node_modules_next_dist_compiled_react-dom_096_9a-._.js (9555:97)
+              - generic [ref=e161]:
+                - generic [ref=e162]:
+                  - text: workLoopConcurrentByScheduler
+                  - button "Sourcemapping failed. Click to log cause of error." [ref=e163] [cursor=pointer]:
+                    - img [ref=e164]
+                - text: file:///D:/Web%20Projects/NodeTalk/packages/client/.next/dev/static/chunks/node_modules_next_dist_compiled_react-dom_096_9a-._.js (9551:58)
+              - generic [ref=e166]:
+                - generic [ref=e167]:
+                  - text: renderRootConcurrent
+                  - button "Sourcemapping failed. Click to log cause of error." [ref=e168] [cursor=pointer]:
+                    - img [ref=e169]
+                - text: file:///D:/Web%20Projects/NodeTalk/packages/client/.next/dev/static/chunks/node_modules_next_dist_compiled_react-dom_096_9a-._.js (9534:71)
+              - generic [ref=e171]:
+                - generic [ref=e172]:
+                  - text: performWorkOnRoot
+                  - button "Sourcemapping failed. Click to log cause of error." [ref=e173] [cursor=pointer]:
+                    - img [ref=e174]
+                - text: file:///D:/Web%20Projects/NodeTalk/packages/client/.next/dev/static/chunks/node_modules_next_dist_compiled_react-dom_096_9a-._.js (9061:150)
+              - generic [ref=e176]:
+                - generic [ref=e177]:
+                  - text: performWorkOnRootViaSchedulerTask
+                  - button "Sourcemapping failed. Click to log cause of error." [ref=e178] [cursor=pointer]:
+                    - img [ref=e179]
+                - text: file:///D:/Web%20Projects/NodeTalk/packages/client/.next/dev/static/chunks/node_modules_next_dist_compiled_react-dom_096_9a-._.js (10255:9)
+              - generic [ref=e181]:
+                - generic [ref=e182]:
+                  - text: MessagePort.performWorkUntilDeadline
+                  - button "Sourcemapping failed. Click to log cause of error." [ref=e183] [cursor=pointer]:
+                    - img [ref=e184]
+                - text: file:///D:/Web%20Projects/NodeTalk/packages/client/.next/dev/static/chunks/node_modules_next_dist_compiled_1amofcm._.js (2647:64)
+              - generic [ref=e186]:
+                - generic [ref=e187]:
+                  - text: Home
+                  - button "Sourcemapping failed. Click to log cause of error." [ref=e188] [cursor=pointer]:
+                    - img [ref=e189]
+                - text: file:///D:/Web%20Projects/NodeTalk/packages/client/.next/dev/static/chunks/packages_client_src_1m_i9ew._.js (9603:223)
+              - generic [ref=e191]:
+                - generic [ref=e192]:
+                  - text: ClientPageRoot
+                  - button "Sourcemapping failed. Click to log cause of error." [ref=e193] [cursor=pointer]:
+                    - img [ref=e194]
+                - text: file:///D:/Web%20Projects/NodeTalk/packages/client/.next/dev/static/chunks/node_modules_next_dist_0-6zqf5._.js (6213:50)
+          - generic [ref=e196]: "1"
+          - generic [ref=e197]: "2"
+        - contentinfo [ref=e198]:
+          - region "Error feedback" [ref=e199]:
+            - paragraph [ref=e200]:
+              - link "Was this helpful?" [ref=e201] [cursor=pointer]:
+                - /url: https://nextjs.org/telemetry#error-feedback
+            - button "Mark as helpful" [ref=e202] [cursor=pointer]:
+              - img [ref=e203]
+            - button "Mark as not helpful" [ref=e206] [cursor=pointer]:
+              - img [ref=e207]
+    - generic [ref=e33] [cursor=pointer]:
+      - button "Open Next.js Dev Tools" [ref=e34]:
+        - img [ref=e35]
+      - generic [ref=e209]:
+        - button "Open issues overlay" [ref=e210]:
+          - generic [ref=e211]:
+            - generic [ref=e212]: "2"
+            - generic [ref=e213]: "3"
+          - generic [ref=e214]:
+            - text: Issue
+            - generic [ref=e215]: s
+        - button "Collapse issues badge" [ref=e216]:
+          - img [ref=e217]
+  - generic [ref=e220]:
+    - img [ref=e221]
+    - heading "This page couldn’t load" [level=1] [ref=e223]
+    - paragraph [ref=e224]: Reload to try again, or go back.
+    - generic [ref=e225]:
+      - button "Reload" [ref=e227] [cursor=pointer]
+      - button "Back" [ref=e228] [cursor=pointer]

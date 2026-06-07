@@ -1,0 +1,145 @@
+- generic [ref=e1]:
+  - generic [ref=e2]:
+    - banner [ref=e3]:
+      - generic [ref=e5]:
+        - img [ref=e6]
+        - generic [ref=e8]: NodeTalk
+      - generic [ref=e9]:
+        - button [ref=e10]:
+          - img
+        - button [ref=e12]:
+          - img
+        - button "G" [ref=e13]:
+          - generic [ref=e15]: G
+    - generic [ref=e16]:
+      - complementary [ref=e17]:
+        - generic [ref=e18]:
+          - generic [ref=e21]:
+            - img [ref=e22]
+            - textbox "Search chats, messages, users..." [ref=e25]
+          - generic [ref=e26]:
+            - generic [ref=e27]:
+              - generic [ref=e28]:
+                - paragraph [ref=e29]: Chats
+                - button "New Group" [ref=e30]:
+                  - img
+              - button "T TestUser2 10:00 AM Second message - testing real-time!" [ref=e201]:
+                - generic [ref=e96]: T
+                - generic [ref=e97]:
+                  - generic [ref=e98]:
+                    - generic [ref=e99]: TestUser2
+                    - generic [ref=e100]: 10:00 AM
+                  - paragraph [ref=e101]: Second message - testing real-time!
+              - button "Test Group" [ref=e102]:
+                - img [ref=e105]
+                - generic [ref=e112]: Test Group
+            - generic [ref=e34]:
+              - paragraph [ref=e36]: Friends
+              - generic [ref=e37]:
+                - button "Friends" [ref=e38]:
+                  - img [ref=e39]
+                  - img [ref=e41]
+                  - generic [ref=e46]: Friends
+                - generic [ref=e113]:
+                  - generic [ref=e116]: T
+                  - generic [ref=e117]:
+                    - generic [ref=e118]: TestUser2
+                    - generic [ref=e119]: "@user_37eaca6e"
+                  - button [ref=e121]:
+                    - img
+            - generic [ref=e52]:
+              - button "Friend Requests" [ref=e53]:
+                - img [ref=e54]
+                - img [ref=e56]
+                - generic [ref=e59]: Friend Requests
+              - paragraph [ref=e122]: No pending requests
+            - button "Blocked Users" [ref=e66]:
+              - img [ref=e67]
+              - img [ref=e69]
+              - generic [ref=e71]: Blocked Users
+          - link "Settings" [ref=e73] [cursor=pointer]:
+            - /url: /settings
+            - button "Settings" [ref=e74]:
+              - img
+              - text: Settings
+      - generic [ref=e75]:
+        - generic [ref=e76]:
+          - generic [ref=e131]:
+            - generic [ref=e134]: T
+            - generic [ref=e135]:
+              - paragraph [ref=e136]: TestUser2
+              - paragraph [ref=e137]: Offline
+          - generic [ref=e80]:
+            - button [ref=e138]:
+              - img
+            - button [ref=e139]:
+              - img
+        - generic [ref=e140]:
+          - generic [ref=e144]:
+            - generic [ref=e145]:
+              - paragraph [ref=e146]: Hello from TestUser1! Socket is now connected.
+              - generic [ref=e147]:
+                - generic [ref=e148]: 09:57
+                - img [ref=e149]
+            - generic [ref=e152]:
+              - button "Reply" [ref=e153]:
+                - img [ref=e154]
+              - button "React" [ref=e158]:
+                - img [ref=e159]
+              - button [ref=e162] [cursor=pointer]:
+                - img [ref=e163]
+          - generic [ref=e205]:
+            - generic [ref=e206]:
+              - paragraph [ref=e207]: Second message - testing real-time!
+              - generic [ref=e208]:
+                - generic [ref=e209]: 10:00
+                - img [ref=e210]
+            - generic [ref=e212]:
+              - button "Reply" [ref=e213]:
+                - img [ref=e214]
+              - button "React" [ref=e218]:
+                - img [ref=e219]
+              - button [ref=e222] [cursor=pointer]:
+                - img [ref=e223]
+        - generic [ref=e167]:
+          - button [ref=e168]:
+            - img
+          - generic [ref=e169]:
+            - textbox "Type a message..." [active] [ref=e171]
+            - button [disabled]:
+              - img
+      - complementary [ref=e172]:
+        - generic [ref=e173]:
+          - heading "Contact Info" [level=3] [ref=e175]
+          - generic [ref=e176]:
+            - generic [ref=e177]:
+              - generic [ref=e179]: T
+              - heading "TestUser2" [level=2] [ref=e180]
+              - paragraph [ref=e181]: Online
+            - generic [ref=e182]:
+              - heading "Bio" [level=4] [ref=e183]
+              - paragraph [ref=e184]: Hey there! I am using NodeTalk.
+            - separator [ref=e185]
+            - generic [ref=e186]:
+              - heading "Shared Media" [level=4] [ref=e187]
+              - generic [ref=e188]:
+                - generic [ref=e189]:
+                  - button "All" [ref=e190]
+                  - button "Images" [ref=e191]
+                  - button "Videos" [ref=e192]
+                  - button "Docs" [ref=e193]
+                  - button "Audio" [ref=e194]
+                  - button "GIFs" [ref=e195]
+                - paragraph [ref=e196]: No media found
+            - separator [ref=e197]
+            - generic [ref=e198]:
+              - heading "Group Information" [level=4] [ref=e199]
+              - paragraph [ref=e200]: No group selected
+  - button "Open Next.js Dev Tools" [ref=e123] [cursor=pointer]:
+    - generic [ref=e126]:
+      - text: Compiling
+      - generic [ref=e127]:
+        - generic [ref=e128]: .
+        - generic [ref=e129]: .
+        - generic [ref=e130]: .
+  - alert [ref=e92]

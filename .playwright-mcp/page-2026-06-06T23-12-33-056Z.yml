@@ -1,0 +1,34 @@
+- generic [active] [ref=e1]:
+  - main [ref=e115]:
+    - generic [ref=e116]:
+      - generic [ref=e117]:
+        - generic [ref=e118]: Welcome back
+        - generic [ref=e119]: Sign in to your NodeTalk account
+      - generic [ref=e120]:
+        - generic [ref=e121]:
+          - generic [ref=e122]:
+            - generic [ref=e123]: Email
+            - textbox "Email" [ref=e124]:
+              - /placeholder: you@example.com
+          - generic [ref=e125]:
+            - generic [ref=e126]:
+              - generic [ref=e127]: Password
+              - link "Forgot password?" [ref=e128] [cursor=pointer]:
+                - /url: /reset-password
+            - textbox "Password" [ref=e129]:
+              - /placeholder: ••••••••
+          - generic [ref=e130]:
+            - checkbox "Remember me" [ref=e131]
+            - text: Remember me
+          - button "Sign In" [ref=e132]
+        - generic [ref=e137]: Or continue with
+        - button "Continue with Google" [ref=e138]:
+          - img
+          - text: Continue with Google
+      - paragraph [ref=e140]:
+        - text: Don't have an account?
+        - link "Sign up" [ref=e141] [cursor=pointer]:
+          - /url: /signup
+  - button "Open Next.js Dev Tools" [ref=e88] [cursor=pointer]:
+    - img [ref=e89]
+  - alert [ref=e92]

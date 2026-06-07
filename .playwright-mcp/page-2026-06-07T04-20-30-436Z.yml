@@ -1,0 +1,66 @@
+- generic [ref=e1]:
+  - generic [ref=e39]:
+    - banner [ref=e40]:
+      - generic [ref=e42]:
+        - img [ref=e43]
+        - generic [ref=e45]: NodeTalk
+      - generic [ref=e46]:
+        - button [ref=e47]:
+          - img
+        - button [ref=e49]:
+          - img
+        - button "G" [expanded] [ref=e50]:
+          - generic [ref=e52]: G
+        - menu "G" [active] [ref=e118]:
+          - menuitem "Profile" [ref=e119]:
+            - img
+            - text: Profile
+          - menuitem "Settings" [ref=e120]:
+            - img
+            - text: Settings
+          - separator [ref=e121]
+          - menuitem "Log out" [ref=e122]:
+            - img
+            - text: Log out
+    - generic [ref=e53]:
+      - complementary [ref=e54]:
+        - generic [ref=e55]:
+          - generic [ref=e58]:
+            - img [ref=e59]
+            - textbox "Search chats, messages, users..." [ref=e62]
+          - generic [ref=e63]:
+            - generic [ref=e64]:
+              - generic [ref=e65]:
+                - paragraph [ref=e66]: Chats
+                - button "New Group" [ref=e67]:
+                  - img
+              - paragraph [ref=e68]: No conversations yet
+            - generic [ref=e69]:
+              - paragraph [ref=e71]: Friends
+              - button "Friends" [ref=e73]:
+                - img [ref=e74]
+                - img [ref=e76]
+                - generic [ref=e81]: Friends
+            - generic [ref=e85]:
+              - button "Friend Requests" [ref=e86]:
+                - img [ref=e87]
+                - img [ref=e89]
+                - generic [ref=e92]: Friend Requests
+              - paragraph [ref=e94]: No pending requests
+            - button "Blocked Users" [ref=e97]:
+              - img [ref=e98]
+              - img [ref=e100]
+              - generic [ref=e102]: Blocked Users
+          - link "Settings" [ref=e104] [cursor=pointer]:
+            - /url: /settings
+            - button "Settings" [ref=e105]:
+              - img
+              - text: Settings
+      - generic [ref=e107]:
+        - img [ref=e109]
+        - generic [ref=e111]:
+          - heading "Select a chat" [level=2] [ref=e112]
+          - paragraph [ref=e113]: Choose a conversation from the sidebar to start messaging
+  - button "Open Next.js Dev Tools" [ref=e34] [cursor=pointer]:
+    - img [ref=e35]
+  - alert [ref=e38]

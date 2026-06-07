@@ -1,0 +1,57 @@
+- generic [active] [ref=e1]:
+  - generic [ref=e13]:
+    - banner [ref=e14]:
+      - generic [ref=e16]:
+        - img [ref=e17]
+        - generic [ref=e19]: NodeTalk
+      - generic [ref=e20]:
+        - button [ref=e21]:
+          - img
+        - button [ref=e23]:
+          - img
+        - button "G" [ref=e24]:
+          - generic [ref=e26]: G
+    - generic [ref=e27]:
+      - complementary [ref=e28]:
+        - generic [ref=e29]:
+          - generic [ref=e32]:
+            - img [ref=e33]
+            - textbox "Search chats, messages, users..." [ref=e36]
+          - generic [ref=e37]:
+            - generic [ref=e38]:
+              - generic [ref=e39]:
+                - paragraph [ref=e40]: Chats
+                - button "New Group" [ref=e41]:
+                  - img
+              - paragraph [ref=e42]: No conversations yet
+            - generic [ref=e43]:
+              - paragraph [ref=e45]: Friends
+              - generic [ref=e46]:
+                - button "Friends" [ref=e47]:
+                  - img [ref=e48]
+                  - img [ref=e50]
+                  - generic [ref=e55]: Friends
+                - paragraph [ref=e57]: No friends yet
+            - generic [ref=e59]:
+              - button "Friend Requests" [ref=e60]:
+                - img [ref=e61]
+                - img [ref=e63]
+                - generic [ref=e66]: Friend Requests
+              - paragraph [ref=e68]: No pending requests
+            - button "Blocked Users" [ref=e71]:
+              - img [ref=e72]
+              - img [ref=e74]
+              - generic [ref=e76]: Blocked Users
+          - link "Settings" [ref=e78] [cursor=pointer]:
+            - /url: /settings
+            - button "Settings" [ref=e79]:
+              - img
+              - text: Settings
+      - generic [ref=e81]:
+        - img [ref=e83]
+        - generic [ref=e85]:
+          - heading "Select a chat" [level=2] [ref=e86]
+          - paragraph [ref=e87]: Choose a conversation from the sidebar to start messaging
+  - button "Open Next.js Dev Tools" [ref=e9] [cursor=pointer]:
+    - img [ref=e10]
+  - alert [ref=e88]
