@@ -1,6 +1,6 @@
 [build]
   command = "npm run build -w packages/shared && npm run build -w packages/client"
-  publish = "packages/client.next"
+  publish = "packages/client/.next"
 
 [[headers]]
   for = "/*"
