@@ -1,0 +1,10 @@
+[build]
+  command = "npm run build -w packages/shared && npm run build -w packages/client"
+  publish = "packages/client"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "DENY"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
